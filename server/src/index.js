@@ -434,6 +434,20 @@ app.use((err, req, res, next) => {
 });
 
 app.use(async (err, req, res, next) => {
+  // Express raises URIError with HTTP 400 for malformed URL encodings
+  // (for example /%c0). These are invalid client requests, not outages.
+  if (err instanceof URIError && (err.status === 400 || err.statusCode === 400)) {
+    console.warn("[INVALID URL]", {
+      method: req.method,
+      // Avoid logging the full URL: it may contain sensitive query parameters.
+      error: "malformed_url_encoding",
+    });
+    return res.status(400).json({
+      ok: false,
+      error: "invalid_url_encoding",
+    });
+  }
+
   console.error("[SERVER ERROR]", err);
 
   try {
