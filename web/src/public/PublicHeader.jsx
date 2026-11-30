@@ -1,6 +1,8 @@
 import React from "react";
 
-export default function PublicHeader({ registerUrl }) {
+export default function PublicHeader({
+  registerUrl = "https://app.estamppro.com/?auth=register&fresh=1",
+}) {
   const linkStyle = {
     color: "#334155",
     textDecoration: "none",
