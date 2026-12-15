@@ -5,7 +5,7 @@ export default function PrivacyPage() {
   return (
     <PublicPageShell
       title="Privacy Policy"
-      subtitle="Last updated: November 2026"
+      subtitle="Last updated: December 2026"
     >
       <h2>Information We Collect</h2>
       <p>
@@ -22,6 +22,7 @@ export default function PrivacyPage() {
         <li>Document verification and certificate records</li>
         <li>Usage and technical information related to the service</li>
         <li>Subscription and billing status information</li>
+        <li>Marketing and referral source information, where consent has been provided</li>
       </ul>
 
       <h2>How We Use Information</h2>
@@ -47,7 +48,27 @@ export default function PrivacyPage() {
         Learn more at <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.
       </p>
 
-      <h2>Documents and Customer Content</h2>
+<h2>Marketing and Registration Attribution</h2>
+<p>
+  With your consent, we may temporarily store marketing campaign
+  and referral source information in your browser's session storage
+  to understand how visitors discover eStamp Pro.
+</p>
+<p>
+  If you register for an account, the acquisition source may be
+  associated with your account in our internal records to help us
+  evaluate the effectiveness of our marketing and outreach activities.
+  Successful registrations are recorded within our internal system
+  rather than reported to Google Analytics as registration events.
+</p>
+<p>
+  You may decline optional marketing attribution and website analytics
+  without affecting your ability to register or use eStamp Pro.
+  We do not use document contents, passwords, electronic stamps,
+  or signatures for marketing attribution.
+</p>
+
+<h2>Documents and Customer Content</h2>
       <p>
         Documents, stamps, signatures, and other content submitted to eStamp Pro
         are processed as necessary to provide the features requested by the

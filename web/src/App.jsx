@@ -199,14 +199,18 @@ const freshRegistration =
     authParams.get("src")
   );
 
+  try {
   if (urlAcquisitionSource) {
-    try {
-      sessionStorage.setItem(
-        "estamppro_acquisition_source",
-        urlAcquisitionSource
-      );
-    } catch {}
+    sessionStorage.setItem(
+      "estamppro_acquisition_source",
+      urlAcquisitionSource
+    );
+  } else if (freshRegistration) {
+    sessionStorage.removeItem(
+      "estamppro_acquisition_source"
+    );
   }
+} catch {}
 
   let storedAcquisitionSource = "";
 

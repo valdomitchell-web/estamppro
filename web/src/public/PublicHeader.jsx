@@ -1,7 +1,8 @@
 import React from "react";
+import { getRegistrationUrl } from "../marketing/acquisition.js";
 
 export default function PublicHeader({
-  registerUrl = "https://app.estamppro.com/?auth=register&fresh=1",
+  registerUrl = getRegistrationUrl(),
 }) {
   const linkStyle = {
     color: "#334155",

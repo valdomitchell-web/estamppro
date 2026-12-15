@@ -3,6 +3,7 @@ import PublicHeader from "./PublicHeader.jsx";
 import PublicFooter from "./PublicFooter.jsx";
 import HeroSection from "./HeroSection.jsx";
 import VideoDemoSection from "./VideoDemoSection.jsx";
+import { getRegistrationUrl } from "../marketing/acquisition.js";
 
 const sectionStyle = { maxWidth: 1120, margin: "0 auto", padding: "88px 24px" };
 const headingStyle = { margin: "0 0 16px", color: "#0f172a", fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.08, letterSpacing: "-1px" };
@@ -11,18 +12,7 @@ const primaryButton = { display: "inline-flex", alignItems: "center", justifyCon
 const secondaryButton = { ...primaryButton, background: "#ffffff", color: "#1d4ed8", border: "1px solid #bfdbfe", boxShadow: "none" };
 
 export default function HomePage() {
-
-    const params = new URLSearchParams(window.location.search);
-
-  const source = String(params.get("src") || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, "")
-    .slice(0, 80);
-
-  const registerUrl =
-    `https://app.estamppro.com/?auth=register&fresh=1` +
-    (source ? `&src=${encodeURIComponent(source)}` : "");
+  const registerUrl = getRegistrationUrl();
 
   return (
     <div style={{ minHeight: "100vh", background: "#ffffff", color: "#0f172a" }}>

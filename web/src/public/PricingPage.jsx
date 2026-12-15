@@ -1,5 +1,6 @@
 import React from "react";
 import PublicPageShell from "./PublicPageShell";
+import { getRegistrationUrl } from "../marketing/acquisition.js";
 
 const card = {
   background: "#fff",
@@ -23,6 +24,8 @@ const button = {
 };
 
 export default function PricingPage() {
+  const registerUrl = getRegistrationUrl();
+
   return (
     <PublicPageShell
       title="Simple, Transparent Pricing"
@@ -49,7 +52,7 @@ export default function PricingPage() {
           </ul>
 
           <a
-  href="https://app.estamppro.com/?auth=register&fresh=1"
+  href={registerUrl}
   style={{ textDecoration: "none" }}
 >
   <button style={button}>Start Free</button>
@@ -74,7 +77,7 @@ export default function PricingPage() {
           </ul>
 
           <a
-  href="https://app.estamppro.com/?auth=register&fresh=1"
+  href={registerUrl}
   style={{ textDecoration: "none" }}
 >
   <button style={button}>Start with Pro</button>
@@ -95,7 +98,7 @@ export default function PricingPage() {
           </ul>
 
           <a
-  href="https://app.estamppro.com/?auth=register&fresh=1"
+  href={registerUrl}
   style={{ textDecoration: "none" }}
 >
   <button style={button}>Start with Business</button>
