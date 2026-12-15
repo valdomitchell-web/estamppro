@@ -13,12 +13,8 @@ const host = window.location.hostname;
 
 const isMarketingSite =
   host === "estamppro.com" ||
-  host === "www.estamppro.com" ||
-  (
-    import.meta.env.DEV &&
-    import.meta.env.VITE_LOCAL_MARKETING === "true" &&
-    host === "localhost"
-  );
+  host === "www.estamppro.com";
+  
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     {isMarketingSite ? (
